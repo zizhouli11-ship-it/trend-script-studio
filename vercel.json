@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/pipeline/daily",
+      "schedule": "30 23 * * *"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>暖榜 · 暖色柔光风</title>
+<!--
+  设计系统 · 暖色柔光（Soft Warm）
+  底色：暖白渐隐 #fff8f3 → #fdeee6   文字墨 #2a2320  辅 #9a8d84
+  强调：珊瑚 #ff6a52（主）/ 落日橙 #ff9a5b   分类用各自柔色
+  字体：正文 Noto Sans SC；强调数字/拉丁 Outfit（几何无衬线，圆润现代）
+  手法：大圆角卡 + 极柔阴影 + 宽间距，温度感但不幼稚（克制圆角与饱和度）
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2a2320; --soft:#9a8d84; --coral:#ff6a52; --sun:#ff9a5b;
+    --card:#ffffff; --line:#f1e6dd;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    min-height:100vh;
+    background:linear-gradient(180deg,#fff8f3 0%,#fdeee6 60%,#fce7dd 100%);
+    background-attachment:fixed;
+    color:var(--ink); font-family:"Noto Sans SC",sans-serif; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:56px 22px 120px}
+
+  .head{margin-bottom:32px}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;
+    padding:7px 16px;font-size:13px;color:var(--coral);font-weight:500;
+    box-shadow:0 6px 20px -8px rgba(255,106,82,.4)}
+  .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--coral)}
+  .head h1{font-size:34px;font-weight:700;margin-top:18px;letter-spacing:.01em}
+  .head .sub{color:var(--soft);font-size:15px;margin-top:8px}
+  .head .sub b{font-family:"Outfit",sans-serif;color:var(--ink);font-weight:600}
+
+  .list{display:flex;flex-direction:column;gap:14px}
+  .card{display:flex;gap:18px;align-items:flex-start;background:var(--card);
+    border-radius:24px;padding:20px 22px;text-decoration:none;color:inherit;
+    box-shadow:0 10px 30px -18px rgba(120,80,60,.35);
+    border:1px solid rgba(255,255,255,.7);transition:transform .25s,box-shadow .25s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 20px 40px -20px rgba(255,106,82,.45)}
+  .rank{flex-shrink:0;width:46px;height:46px;border-radius:16px;display:grid;place-items:center;
+    font-family:"Outfit",sans-serif;font-weight:700;font-size:20px;color:#fff;
+    background:#e9ddd4;color:#b6a89d}
+  .card.t1 .rank{background:linear-gradient(135deg,#ff6a52,#ff9a5b);color:#fff;box-shadow:0 8px 18px -6px rgba(255,106,82,.6)}
+  .card.t2 .rank{background:linear-gradient(135deg,#ff9a5b,#ffc06b);color:#fff}
+  .card.t3 .rank{background:linear-gradient(135deg,#ffc06b,#ffd99a);color:#7a5b3a}
+  .main{flex:1;min-width:0}
+  .titrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .main h3{font-size:17.5px;font-weight:700;line-height:1.45}
+  .horse{flex-shrink:0;font-family:"Outfit",sans-serif;font-weight:600;font-size:11px;color:#fff;
+    background:linear-gradient(135deg,#ff5e7a,#ff8a5b);padding:3px 9px;border-radius:999px}
+  .angle{color:var(--soft);font-size:13.5px;margin-top:6px;font-weight:300;line-height:1.5}
+  .foot{display:flex;align-items:center;gap:10px;margin-top:13px;flex-wrap:wrap}
+  .cat{font-size:12px;font-weight:500;padding:4px 11px;border-radius:999px}
+  .src{font-size:12px;color:var(--soft)}
+  .heat{margin-left:auto;display:flex;align-items:center;gap:8px}
+  .heat .bar{width:54px;height:6px;border-radius:999px;background:#f1e6dd;overflow:hidden}
+  .heat .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ff9a5b,#ff6a52)}
+  .heat .n{font-family:"Outfit",sans-serif;font-size:12px;font-weight:600;color:var(--coral)}
+
+  .badge{position:fixed;left:18px;bottom:16px;font-size:12px;color:#fff;
+    background:var(--coral);padding:6px 13px;border-radius:999px;font-weight:500;
+    box-shadow:0 8px 20px -6px rgba(255,106,82,.6)}
+
+  /* 分类柔色 */
+  .c-职场{background:#eef0ff;color:#5b6ad0}.c-情感{background:#ffeef4;color:#e7608d}
+  .c-美妆{background:#fdeefb;color:#c45cc0}.c-数码{background:#e8f4ff;color:#4a93d8}
+  .c-剧情{background:#fff2e0;color:#c98a2e}.c-知识{background:#e6f7ee;color:#3aa86b}
+  .c-美食{background:#fff0e6;color:#e07b3a}.c-萌宠{background:#f0f8e0;color:#7a9a30}
+  .c-生活{background:#e4f6f3;color:#3a9e8e}.c-财经{background:#fdf4dd;color:#bd9520}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <span class="pill"><span class="dot"></span>每日选题 · 6 月 13 日</span>
+      <h1>今日选题榜</h1>
+      <div class="sub">全网热点，加工成 <b>10</b> 个可直接开拍的短视频选题</div>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+  <div class="badge">方案二 · 暖色柔光 Soft Warm</div>
+
+<script>
+const topics=[
+ {r:1,t:'领导突然问"你怎么看"：3秒接话术',a:'打工人嘴替视角，把内心 OS 翻译成体面话',c:'职场',h:95,s:'微博 · 抖音',horse:true},
+ {r:2,t:'异地恋撑过 2 年的人，都做对了什么',a:'采访式真实分享，反鸡汤、讲具体动作',c:'情感',h:88,s:'微博 · 小红书',horse:true},
+ {r:3,t:'黄黑皮闭眼入的 5 支平价口红',a:'真实试色对比 + 肤色适配，不恰饭话术',c:'美妆',h:90,s:'小红书 · 抖音'},
+ {r:4,t:'千元机别乱买：这 3 个参数才决定流畅度',a:'把参数讲成人话，帮小白避坑',c:'数码',h:85,s:'抖音 · 百度'},
+ {r:5,t:'当代年轻人下班后的"电子断食"',a:'夸张演绎戒手机的拉扯，制造共鸣',c:'剧情',h:80,s:'微博 · 抖音'},
+ {r:6,t:'存款 10 万和负债 10 万的人，思维差在哪',a:'对比叙事，把财务习惯讲到小白能懂',c:'知识',h:82,s:'微博 · 百度'},
+ {r:7,t:'打工人快手早餐：5 分钟搞定还上镜',a:'实拍跟做 + 全程计时，强调可复制',c:'美食',h:78,s:'小红书 · 抖音'},
+ {r:8,t:'猫主子半夜跑酷，铲屎官的崩溃实录',a:'第一视角吐槽 + 萌宠名场面',c:'萌宠',h:76,s:'抖音 · 微博',horse:true},
+ {r:9,t:'租房党花 199 把出租屋改成 ins 风',a:'改造前后对比 + 可抄作业清单',c:'生活',h:84,s:'小红书 · 抖音'},
+ {r:10,t:'工资到账先转走这 3 笔，才存得下钱',a:'实操步骤 + 反消费主义',c:'财经',h:79,s:'微博 · 百度'},
+];
+document.getElementById('list').innerHTML=topics.map(d=>`
+  <a class="card t${d.r<=3?d.r:''}" href="#">
+    <div class="rank">${d.r}</div>
+    <div class="main">
+      <div class="titrow"><h3>${d.t}</h3>${d.horse?'<span class="horse">黑马</span>':''}</div>
+      <div class="angle">${d.a}</div>
+      <div class="foot">
+        <span class="cat c-${d.c}">${d.c}</span>
+        <span class="src">${d.s}</span>
+        <span class="heat"><span class="bar"><i style="width:${d.h}%"></i></span><span class="n">${d.h}</span></span>
+      </div>
+    </div>
+  </a>`).join('');
+</script>
+</body>
+</html>

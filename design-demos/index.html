@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI 风格方案 · 总览</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1a1a1a;--soft:#888;--line:#eee;--red:#e8401f}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#f4f4f2;color:var(--ink);font-family:"Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:56px 32px 90px}
+  .head{margin-bottom:8px}
+  .head .lab{font-family:"Space Grotesk";letter-spacing:.2em;text-transform:uppercase;color:var(--red);font-size:12px}
+  .head h1{font-size:34px;font-weight:700;margin-top:12px}
+  .head p{color:var(--soft);margin-top:10px;font-size:15px;line-height:1.7;max-width:62ch}
+  .head p b{color:var(--ink);font-weight:500}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:40px}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line);
+    box-shadow:0 18px 40px -28px rgba(0,0,0,.4);transition:transform .25s,box-shadow .25s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 30px 50px -28px rgba(0,0,0,.5)}
+  .preview{position:relative;height:340px;overflow:hidden;border-bottom:1px solid var(--line);background:#fafafa}
+  .preview iframe{width:200%;height:680px;border:0;transform:scale(.5);transform-origin:top left;pointer-events:none}
+  .preview a.open{position:absolute;inset:0;z-index:2;display:block}
+  .meta{padding:20px 22px 22px}
+  .meta .no{font-family:"Space Grotesk";font-size:12px;letter-spacing:.12em;color:var(--soft);text-transform:uppercase}
+  .meta h2{font-size:21px;font-weight:700;margin-top:6px}
+  .meta h2 .en{color:var(--soft);font-weight:500;font-size:15px;font-family:"Space Grotesk";margin-left:8px}
+  .meta .desc{color:#555;font-size:14px;margin-top:10px;line-height:1.65}
+  .traits{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .traits span{font-size:12px;color:#666;background:#f3f3f1;border-radius:999px;padding:4px 11px}
+  .meta .btn{display:inline-block;margin-top:16px;font-size:14px;font-weight:500;color:#fff;
+    background:var(--ink);padding:9px 18px;border-radius:10px;text-decoration:none}
+  .meta .btn:hover{background:var(--red)}
+
+  .note{margin-top:44px;font-size:13px;color:var(--soft);line-height:1.8;
+    border-top:1px solid var(--line);padding-top:20px}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div class="lab">爆款选题工具 · UI 风格方案</div>
+      <h1>选一个方向，我去铺到整个产品</h1>
+      <p>都是同一份真实数据（今日 10 条选题 + 黑马标），<b>只换皮肤不换内容</b>，方便你纯看风格对比。
+      点任意一张卡片放大看完整效果。回来告诉我编号即可，我把选中的风格套到首页 / 详情页 / 脚本生成页全部页面。</p>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="note">
+      提示：字体走 Google Fonts，首次打开若加载慢是网络原因，版式与配色不受影响。<br>
+      四个方向：磁性杂志（衬线·克制）· 暖色柔光（圆润·亲和）· 深色质感（沉稳·高级）· 极简瑞士（网格·设计感）。
+    </div>
+  </div>
+
+<script>
+const demos=[
+ {f:'1-磁性杂志.html',no:'方案一',cn:'磁性杂志',en:'Editorial',
+  desc:'衬线中文 + 超大序号 + 暖纸底 + 朱砂单色。像一本认真做的内容刊物，靠留白和排版出高级感，最"不像后台工具"。',
+  traits:['衬线字体','大量留白','朱砂单色','杂志气质']},
+ {f:'2-暖色柔光.html',no:'方案二',cn:'暖色柔光',en:'Soft Warm',
+  desc:'暖白柔光底 + 大圆角卡片 + 珊瑚橙。温度感强、轻盈友好，贴近小红书审美但更克制不幼稚。',
+  traits:['圆角卡片','柔和阴影','珊瑚暖色','亲和轻盈']},
+ {f:'3-深色质感.html',no:'方案三',cn:'深色质感',en:'Dark Premium',
+  desc:'近黑底 + 玻璃面板 + 珊瑚/琥珀微发光 + 等宽数据标。沉稳高级，长时间看不累，有"专业操盘台"的感觉。',
+  traits:['深色背景','微发光','等宽数据','高级沉稳']},
+ {f:'4-极简瑞士.html',no:'方案四',cn:'极简瑞士',en:'Swiss',
+  desc:'纯白 + 强网格 + 发丝线 + 黑配单红。极致克制，全靠字号层级和栅格说话，最有"设计师作品"的味道。',
+  traits:['强网格','发丝线','黑+单红','极简克制']},
+];
+document.getElementById('grid').innerHTML=demos.map(d=>`
+  <div class="card">
+    <div class="preview">
+      <a class="open" href="${d.f}" title="点击放大"></a>
+      <iframe src="${d.f}" scrolling="no" loading="lazy"></iframe>
+    </div>
+    <div class="meta">
+      <div class="no">${d.no}</div>
+      <h2>${d.cn}<span class="en">${d.en}</span></h2>
+      <div class="desc">${d.desc}</div>
+      <div class="traits">${d.traits.map(t=>`<span>${t}</span>`).join('')}</div>
+      <a class="btn" href="${d.f}">打开完整效果 →</a>
+    </div>
+  </div>`).join('');
+</script>
+</body>
+</html>

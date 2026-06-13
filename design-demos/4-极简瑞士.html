@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INDEX · 极简瑞士风</title>
+<!--
+  设计系统 · 极简瑞士（Swiss / International）
+  纸：#ffffff  墨：#111111  弱 #8a8a8a  线 #e6e6e6  单一强调：正红 #e8401f
+  字体：拉丁/序号 Space Grotesk（grotesk display）；中文 Noto Sans SC
+  手法：强网格 + 发丝分隔线 + 大留白 + tabular 序号，用排版层级而非装饰
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#111;--soft:#8a8a8a;--line:#e6e6e6;--red:#e8401f}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#fff;color:var(--ink);font-family:"Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:64px 40px 130px}
+
+  /* 顶部刊头网格 */
+  .top{display:grid;grid-template-columns:1fr auto;align-items:end;
+    border-top:2px solid var(--ink);padding-top:20px}
+  .top .lab{font-family:"Space Grotesk";font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+  .top h1{font-size:40px;font-weight:700;letter-spacing:-.01em;margin-top:14px;line-height:1}
+  .top .rt{text-align:right;font-family:"Space Grotesk";font-size:13px;color:var(--soft);line-height:1.7}
+  .top .rt b{color:var(--ink);font-weight:600}
+  .colhead{display:grid;grid-template-columns:60px 1fr 120px 96px;gap:24px;
+    font-family:"Space Grotesk";font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--soft);padding:30px 0 12px;border-bottom:1px solid var(--ink)}
+  .colhead .r{text-align:right}
+
+  .row{display:grid;grid-template-columns:60px 1fr 120px 96px;gap:24px;align-items:baseline;
+    padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;
+    transition:padding-left .25s,background .2s;position:relative}
+  .row:hover{padding-left:10px;background:#fafafa}
+  .row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--red);
+    transform:scaleY(0);transition:transform .25s;transform-origin:top}
+  .row:hover::before{transform:scaleY(1)}
+  .idx{font-family:"Space Grotesk";font-weight:500;font-size:30px;line-height:1;color:var(--soft);
+    font-variant-numeric:tabular-nums}
+  .row.t1 .idx,.row.t2 .idx,.row.t3 .idx{color:var(--red);font-weight:600}
+  .titrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .titrow h3{font-size:18px;font-weight:500;line-height:1.4}
+  .horse{font-family:"Space Grotesk";font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--red);border:1px solid var(--red);padding:2px 7px}
+  .angle{color:var(--soft);font-size:13.5px;margin-top:7px;font-weight:300;line-height:1.5;max-width:46ch}
+  .cat{font-size:13px;font-weight:500}
+  .cat .en{display:block;font-family:"Space Grotesk";font-size:10px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--soft);margin-top:4px}
+  .heat{text-align:right}
+  .heat .n{font-family:"Space Grotesk";font-weight:600;font-size:20px;font-variant-numeric:tabular-nums}
+  .heat .bar{width:80px;height:2px;background:var(--line);margin:8px 0 0 auto;position:relative}
+  .heat .bar i{position:absolute;right:0;top:0;height:100%;background:var(--ink)}
+  .row.t1 .heat .bar i,.row.t2 .heat .bar i,.row.t3 .heat .bar i{background:var(--red)}
+
+  .badge{position:fixed;left:18px;bottom:16px;font-family:"Space Grotesk";font-size:11px;
+    letter-spacing:.08em;color:#fff;background:var(--ink);padding:6px 12px}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="lab">每日选题 · Daily Index</div>
+        <h1>今日选题榜</h1>
+      </div>
+      <div class="rt"><b>2026 / 06 / 13</b><br>10 PICKS · 04 SOURCES</div>
+    </div>
+
+    <div class="colhead">
+      <span>名次</span><span>选题 / 切入</span><span>分类</span><span class="r">热度</span>
+    </div>
+    <div id="list"></div>
+  </div>
+  <div class="badge">方案四 · 极简瑞士 SWISS</div>
+
+<script>
+const topics=[
+ {r:1,t:'领导突然问"你怎么看"：3秒接话术',a:'打工人嘴替视角，把内心 OS 翻译成体面话',c:'职场',en:'Workplace',h:95,horse:true},
+ {r:2,t:'异地恋撑过 2 年的人，都做对了什么',a:'采访式真实分享，反鸡汤、讲具体动作',c:'情感',en:'Relationship',h:88,horse:true},
+ {r:3,t:'黄黑皮闭眼入的 5 支平价口红',a:'真实试色对比 + 肤色适配，不恰饭话术',c:'美妆',en:'Beauty',h:90},
+ {r:4,t:'千元机别乱买：这 3 个参数才决定流畅度',a:'把参数讲成人话，帮小白避坑',c:'数码',en:'Tech',h:85},
+ {r:5,t:'当代年轻人下班后的"电子断食"',a:'夸张演绎戒手机的拉扯，制造共鸣',c:'剧情',en:'Skit',h:80},
+ {r:6,t:'存款 10 万和负债 10 万的人，思维差在哪',a:'对比叙事，把财务习惯讲到小白能懂',c:'知识',en:'Knowledge',h:82},
+ {r:7,t:'打工人快手早餐：5 分钟搞定还上镜',a:'实拍跟做 + 全程计时，强调可复制',c:'美食',en:'Food',h:78},
+ {r:8,t:'猫主子半夜跑酷，铲屎官的崩溃实录',a:'第一视角吐槽 + 萌宠名场面',c:'萌宠',en:'Pets',h:76,horse:true},
+ {r:9,t:'租房党花 199 把出租屋改成 ins 风',a:'改造前后对比 + 可抄作业清单',c:'生活',en:'Lifestyle',h:84},
+ {r:10,t:'工资到账先转走这 3 笔，才存得下钱',a:'实操步骤 + 反消费主义',c:'财经',en:'Finance',h:79},
+];
+document.getElementById('list').innerHTML=topics.map(d=>`
+  <a class="row t${d.r<=3?d.r:''}" href="#">
+    <div class="idx">${String(d.r).padStart(2,'0')}</div>
+    <div>
+      <div class="titrow"><h3>${d.t}</h3>${d.horse?'<span class="horse">Dark Horse</span>':''}</div>
+      <div class="angle">${d.a}</div>
+    </div>
+    <div class="cat">${d.c}<span class="en">${d.en}</span></div>
+    <div class="heat"><div class="n">${d.h}</div><div class="bar"><i style="width:${d.h}%"></i></div></div>
+  </a>`).join('');
+</script>
+</body>
+</html>

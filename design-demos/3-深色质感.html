@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>热榜·夜 · 深色质感风</title>
+<!--
+  设计系统 · 深色质感（Dark Premium）
+  底：#0c0c0f  面板 #16161b  文字 #ECECEE  弱 #7d7d86
+  强调：珊瑚 #ff6a3d（主）+ 琥珀 #ffb547   数据/标签用等宽 JetBrains Mono
+  手法：玻璃面板 + 微发光 + 大号 tabular 序号，沉稳高级，不靠花哨渐变
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c0f; --panel:#16161b; --panel2:#1c1c22;
+    --ink:#ececee; --soft:#7d7d86; --line:#26262e;
+    --coral:#ff6a3d; --amber:#ffb547;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(900px 500px at 75% -8%,rgba(255,106,61,.10),transparent 60%);}
+  .wrap{max-width:720px;margin:0 auto;padding:60px 22px 120px}
+
+  .head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px}
+  .kicker{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.18em;
+    color:var(--coral);text-transform:uppercase}
+  .head h1{font-family:"Sora",sans-serif;font-weight:800;font-size:38px;letter-spacing:.01em;margin-top:12px}
+  .head .sub{color:var(--soft);font-size:14px;margin-top:6px}
+  .stamp{text-align:right;font-family:"JetBrains Mono",monospace;color:var(--soft);font-size:12px;line-height:1.8}
+  .stamp b{color:var(--ink)}
+
+  .panel{background:linear-gradient(180deg,var(--panel),#121216);
+    border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+  .row{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;
+    padding:20px 24px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;
+    transition:background .2s}
+  .row:last-child{border-bottom:0}
+  .row:hover{background:var(--panel2)}
+  .num{font-family:"Sora",sans-serif;font-weight:800;font-size:34px;line-height:1;
+    color:#3a3a44;font-variant-numeric:tabular-nums;text-align:center}
+  .row.t1 .num{color:var(--coral);text-shadow:0 0 22px rgba(255,106,61,.55)}
+  .row.t2 .num{color:var(--amber)}
+  .row.t3 .num{color:#ffd27a}
+  .titrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .titrow h3{font-size:17px;font-weight:500;line-height:1.4}
+  .angle{color:var(--soft);font-size:13px;margin-top:6px;font-weight:300}
+  .metas{display:flex;align-items:center;gap:12px;margin-top:11px;font-family:"JetBrains Mono",monospace;font-size:11.5px}
+  .cat{color:var(--ink);background:var(--panel2);border:1px solid var(--line);
+    padding:2px 9px;border-radius:6px;font-family:"Noto Sans SC";font-size:11.5px}
+  .src{color:var(--soft);letter-spacing:.02em}
+  .horse{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.08em;
+    color:var(--coral);border:1px solid rgba(255,106,61,.5);padding:2px 7px;border-radius:5px;
+    background:rgba(255,106,61,.08);text-transform:uppercase}
+  .heat{text-align:right;min-width:78px}
+  .heat .n{font-family:"Sora";font-weight:700;font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .heat .bar{width:72px;height:4px;border-radius:999px;background:#26262e;margin-top:7px;margin-left:auto;overflow:hidden}
+  .heat .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--coral));
+    box-shadow:0 0 10px rgba(255,106,61,.6)}
+  .heat .lab{font-family:"JetBrains Mono";font-size:10px;color:var(--soft);margin-top:5px;letter-spacing:.1em}
+
+  .badge{position:fixed;left:18px;bottom:16px;font-family:"JetBrains Mono",monospace;
+    font-size:11px;color:var(--coral);background:rgba(255,106,61,.08);
+    border:1px solid rgba(255,106,61,.4);padding:6px 12px;border-radius:8px;letter-spacing:.06em}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="kicker">// daily hot picks</div>
+        <h1>今日选题榜</h1>
+        <div class="sub">全网热点 · 加工成 10 个可开拍选题</div>
+      </div>
+      <div class="stamp">2026.06.13<br><b>FRI</b> · 07:30<br>SOURCES 04</div>
+    </div>
+    <div class="panel" id="list"></div>
+  </div>
+  <div class="badge">方案三 · 深色质感 Dark Premium</div>
+
+<script>
+const topics=[
+ {r:1,t:'领导突然问"你怎么看"：3秒接话术',a:'打工人嘴替视角，把内心 OS 翻译成体面话',c:'职场',h:95,s:'微博 / 抖音',horse:true},
+ {r:2,t:'异地恋撑过 2 年的人，都做对了什么',a:'采访式真实分享，反鸡汤、讲具体动作',c:'情感',h:88,s:'微博 / 小红书',horse:true},
+ {r:3,t:'黄黑皮闭眼入的 5 支平价口红',a:'真实试色对比 + 肤色适配，不恰饭话术',c:'美妆',h:90,s:'小红书 / 抖音'},
+ {r:4,t:'千元机别乱买：这 3 个参数才决定流畅度',a:'把参数讲成人话，帮小白避坑',c:'数码',h:85,s:'抖音 / 百度'},
+ {r:5,t:'当代年轻人下班后的"电子断食"',a:'夸张演绎戒手机的拉扯，制造共鸣',c:'剧情',h:80,s:'微博 / 抖音'},
+ {r:6,t:'存款 10 万和负债 10 万的人，思维差在哪',a:'对比叙事，把财务习惯讲到小白能懂',c:'知识',h:82,s:'微博 / 百度'},
+ {r:7,t:'打工人快手早餐：5 分钟搞定还上镜',a:'实拍跟做 + 全程计时，强调可复制',c:'美食',h:78,s:'小红书 / 抖音'},
+ {r:8,t:'猫主子半夜跑酷，铲屎官的崩溃实录',a:'第一视角吐槽 + 萌宠名场面',c:'萌宠',h:76,s:'抖音 / 微博',horse:true},
+ {r:9,t:'租房党花 199 把出租屋改成 ins 风',a:'改造前后对比 + 可抄作业清单',c:'生活',h:84,s:'小红书 / 抖音'},
+ {r:10,t:'工资到账先转走这 3 笔，才存得下钱',a:'实操步骤 + 反消费主义',c:'财经',h:79,s:'微博 / 百度'},
+];
+document.getElementById('list').innerHTML=topics.map(d=>`
+  <a class="row t${d.r<=3?d.r:''}" href="#">
+    <div class="num">${String(d.r).padStart(2,'0')}</div>
+    <div>
+      <div class="titrow"><h3>${d.t}</h3>${d.horse?'<span class="horse">Dark Horse</span>':''}</div>
+      <div class="angle">${d.a}</div>
+      <div class="metas"><span class="cat">${d.c}</span><span class="src">${d.s}</span></div>
+    </div>
+    <div class="heat">
+      <div class="n">${d.h}</div>
+      <div class="bar"><i style="width:${d.h}%"></i></div>
+      <div class="lab">HEAT</div>
+    </div>
+  </a>`).join('');
+</script>
+</body>
+</html>
